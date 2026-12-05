@@ -425,7 +425,7 @@ export const SalarySlipPreview: React.FC<SalarySlipPreviewProps> = ({
               </div>
             </>
           ) : (
-            /* SALARY DETAILS (Contributor 4-col) */
+            /* SALARY DETAILS (Contributor 5-col) */
             <div className="mb-5 mt-2">
               <h3 className="font-bold underline underline-offset-2 text-[14.5px] leading-tight">
                 SALARY DETAILS
@@ -437,16 +437,19 @@ export const SalarySlipPreview: React.FC<SalarySlipPreviewProps> = ({
               <table className="w-full border-collapse text-[12.5px]">
                 <thead>
                   <tr>
-                    <th className="border-[1.5px] border-[#222222] py-3.5 px-3 font-bold text-center w-[32%]">
+                    <th className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold text-center w-[25%]">
                       Work Description
                     </th>
-                    <th className="border-[1.5px] border-[#222222] py-3.5 px-3 font-bold text-center w-[23%]">
+                    <th className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold text-center w-[21%]">
+                      Projects
+                    </th>
+                    <th className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold text-center w-[19%]">
                       Fixed Value (₹)
                     </th>
-                    <th className="border-[1.5px] border-[#222222] py-3.5 px-3 font-bold text-center w-[20%]">
+                    <th className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold text-center w-[15%]">
                       Quantity
                     </th>
-                    <th className="border-[1.5px] border-[#222222] py-3.5 px-3 font-bold text-center w-[25%]">
+                    <th className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold text-center w-[20%]">
                       Amount (₹)
                     </th>
                   </tr>
@@ -454,33 +457,41 @@ export const SalarySlipPreview: React.FC<SalarySlipPreviewProps> = ({
                 <tbody>
                   {data.workItems.map((item) => (
                     <tr key={item.id}>
-                      <td className="border-[1.5px] border-[#222222] py-3.5 px-3 font-bold">
+                      <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold">
                         {item.description}
                       </td>
-                      <td className="border-[1.5px] border-[#222222] py-3.5 px-3 text-center">
+                      <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
+                        {item.project && item.project.trim() !== ""
+                          ? item.project.trim()
+                          : "-"}
+                      </td>
+                      <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
                         {formatFixedValueCell(item.fixedValue)}
                       </td>
-                      <td className="border-[1.5px] border-[#222222] py-3.5 px-3 text-center">
+                      <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
                         {item.quantity.trim() !== ""
                           ? item.quantity.trim()
                           : "-"}
                       </td>
-                      <td className="border-[1.5px] border-[#222222] py-3.5 px-3 text-center">
+                      <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
                         {formatAmount2Dec(item.amount)}
                       </td>
                     </tr>
                   ))}
                   <tr>
-                    <td className="border-[1.5px] border-[#222222] py-3.5 px-3 font-bold">
+                    <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 font-bold">
                       Total
                     </td>
-                    <td className="border-[1.5px] border-[#222222] py-3.5 px-3 text-center">
+                    <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
                       -
                     </td>
-                    <td className="border-[1.5px] border-[#222222] py-3.5 px-3 text-center">
+                    <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
                       -
                     </td>
-                    <td className="border-[1.5px] border-[#222222] py-3.5 px-3 text-center font-bold">
+                    <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center">
+                      -
+                    </td>
+                    <td className="border-[1.5px] border-[#222222] py-3.5 px-2.5 text-center font-bold">
                       {formatAmount2Dec(totalEarnings)}
                     </td>
                   </tr>
